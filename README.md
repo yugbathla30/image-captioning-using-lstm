@@ -1,5 +1,7 @@
 # Image captioning with attention
 
+[![Quickstart](https://github.com/yugbathla30/image-captioning-using-lstm/actions/workflows/quickstart.yml/badge.svg)](https://github.com/yugbathla30/image-captioning-using-lstm/actions/workflows/quickstart.yml)
+
 Give it a photo, get a sentence. This project trains neural networks that describe photos one word at a time, and shows for
 every word which part of the photo the model looked at.
 
@@ -778,7 +780,7 @@ cd app/web && npm ci && npm run build
   example in how it describes people.
 - Only the decoder was trained. Training the encoder as well might improve the results, but needs far more memory and time.
 - The code can also train on a TPU. This was only tested on a processor with two simulated devices, not on a real TPU.
-- The start commands were tested on Linux with Python 3.10 to 3.15. The files for Mac and Windows use the same code, but they have not been tried on those systems yet.
+- Captioning with `run.py` is [tested on fresh Mac, Windows and Linux computers](.github/workflows/quickstart.yml) with Python 3.11 and 3.14. The browser app was tested on Linux. Double-clicking the start files has not been tried.
 - The GPU option of the app has not been tried on a real GPU. Without one, the switch back to the CPU was tested.
 
 ## Credits
