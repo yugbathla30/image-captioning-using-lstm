@@ -1,0 +1,4 @@
+extends: k2_recipe_30k
+stage: "M. InceptionV3, LSTM, Bahdanau attention"
+description: One cell of the model comparison. 30,000 images, same training recipe for all
+encoder: inceptionv3

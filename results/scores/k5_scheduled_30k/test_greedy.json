@@ -1,0 +1,28 @@
+{
+ "experiment": "k5_scheduled_30k",
+ "seed": 1,
+ "stage": "0.5 30k: scheduled sampling",
+ "compare_to": "k3_two_layer_30k",
+ "split": "test",
+ "search_name": "greedy",
+ "search": {
+  "beam": 1,
+  "length_penalty": 0.0,
+  "block_trigrams": false,
+  "complete_endings": false
+ },
+ "epoch": 15,
+ "split_hash": "063816e38374",
+ "images": 5000,
+ "scores": {
+  "BLEU-1": 0.7629,
+  "BLEU-2": 0.5993,
+  "BLEU-3": 0.4493,
+  "BLEU-4": 0.3314,
+  "METEOR": 0.2654,
+  "ROUGE-L": 0.5564,
+  "CIDEr": 1.0766
+ },
+ "scored_at": "2026-12-24T14:54:52+00:00",
+ "scorer": "pycocoevalcap"
+}

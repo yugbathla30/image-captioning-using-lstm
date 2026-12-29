@@ -1,0 +1,6 @@
+extends: k2_recipe_30k
+stage: "M. ConvNeXt-B, SimpleRNN, no attention"
+description: One cell of the model comparison. 30,000 images, same training recipe for all
+cell: rnn
+attention: none
+attention_reg: 0.0

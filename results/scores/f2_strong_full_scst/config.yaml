@@ -1,0 +1,32 @@
+name: f2_strong_full_scst
+description: Reinforcement with a CIDEr-D reward on all 113,287 images
+stage: 1.2 Improved model + SCST, all images
+compare_to: f1_strong_full
+train_images: null
+captions_per_image: 5
+encoder: convnext_base
+decoder: two_layer
+cell: lstm
+attention: bahdanau
+embed_dim: 1024
+units: 1024
+attention_dim: 512
+feature_dim: 1024
+dropout: 0.5
+batch_images: 64
+epochs: 20
+patience: 5
+learning_rate: 2.0e-05
+schedule: constant
+warmup_epochs: 1.0
+weight_decay: 0.0
+clip_norm: 1.0
+label_smoothing: 0.0
+attention_reg: 0.0
+ema: 0.0
+scheduled_sampling: 0.0
+scheduled_sampling_epochs: 10
+scst: true
+scst_samples: 5
+init_from: f1_strong_full
+seed: 1

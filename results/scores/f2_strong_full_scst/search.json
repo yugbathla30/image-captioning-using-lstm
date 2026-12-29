@@ -1,0 +1,98 @@
+{
+ "best": {
+  "beam": 3,
+  "length_penalty": 1.2,
+  "block_trigrams": true,
+  "complete_endings": true
+ },
+ "tried": [
+  {
+   "beam": 3,
+   "length_penalty": 1.2,
+   "block_trigrams": true,
+   "complete_endings": true,
+   "label": "beam3_lp1.2_norepeat_endings",
+   "val_cider": 1.324
+  },
+  {
+   "beam": 3,
+   "length_penalty": 1.2,
+   "block_trigrams": true,
+   "complete_endings": false,
+   "label": "beam3_lp1.2_norepeat",
+   "val_cider": 1.3239
+  },
+  {
+   "beam": 3,
+   "length_penalty": 1.2,
+   "block_trigrams": false,
+   "complete_endings": false,
+   "label": "beam3_lp1.2",
+   "val_cider": 1.3236
+  },
+  {
+   "beam": 3,
+   "length_penalty": 0.3,
+   "block_trigrams": false,
+   "complete_endings": false,
+   "label": "beam3_lp0.3",
+   "val_cider": 1.3233
+  },
+  {
+   "beam": 3,
+   "length_penalty": 0.6,
+   "block_trigrams": false,
+   "complete_endings": false,
+   "label": "beam3_lp0.6",
+   "val_cider": 1.3231
+  },
+  {
+   "beam": 3,
+   "length_penalty": 0.0,
+   "block_trigrams": false,
+   "complete_endings": false,
+   "label": "beam3",
+   "val_cider": 1.3229
+  },
+  {
+   "beam": 3,
+   "length_penalty": 0.9,
+   "block_trigrams": false,
+   "complete_endings": false,
+   "label": "beam3_lp0.9",
+   "val_cider": 1.3229
+  },
+  {
+   "beam": 7,
+   "length_penalty": 0.0,
+   "block_trigrams": false,
+   "complete_endings": false,
+   "label": "beam7",
+   "val_cider": 1.3223
+  },
+  {
+   "beam": 1,
+   "length_penalty": 0.0,
+   "block_trigrams": false,
+   "complete_endings": false,
+   "label": "greedy",
+   "val_cider": 1.3222
+  },
+  {
+   "beam": 2,
+   "length_penalty": 0.0,
+   "block_trigrams": false,
+   "complete_endings": false,
+   "label": "beam2",
+   "val_cider": 1.322
+  },
+  {
+   "beam": 5,
+   "length_penalty": 0.0,
+   "block_trigrams": false,
+   "complete_endings": false,
+   "label": "beam5",
+   "val_cider": 1.322
+  }
+ ]
+}

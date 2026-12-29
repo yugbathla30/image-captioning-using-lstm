@@ -1,0 +1,28 @@
+{
+ "experiment": "k1_backbone_30k",
+ "seed": 1,
+ "stage": "0.1 30k: ConvNeXt-B backbone",
+ "compare_to": "s0_classic",
+ "split": "test",
+ "search_name": "beam5",
+ "search": {
+  "beam": 5,
+  "length_penalty": 0.0,
+  "block_trigrams": false,
+  "complete_endings": false
+ },
+ "epoch": 16,
+ "split_hash": "063816e38374",
+ "images": 5000,
+ "scores": {
+  "BLEU-1": 0.7504,
+  "BLEU-2": 0.5879,
+  "BLEU-3": 0.4466,
+  "BLEU-4": 0.3341,
+  "METEOR": 0.2626,
+  "ROUGE-L": 0.5484,
+  "CIDEr": 1.069
+ },
+ "scored_at": "2026-12-24T08:45:15+00:00",
+ "scorer": "pycocoevalcap"
+}

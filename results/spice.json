@@ -1,0 +1,12 @@
+{
+  "source": "Copied from the log of the Kaggle notebook caption-spice, version 3 (28 December 2026). pycocoevalcap on Java 8, 5,000 test photos.",
+  "SPICE": {
+    "f2_strong_full_scst tuned": 0.2322,
+    "f2_strong_full_scst greedy": 0.2314,
+    "f1_strong_full tuned": 0.2221,
+    "s1_full_data beam5": 0.1722,
+    "s0_classic beam5": 0.163,
+    "s0_classic_seed2 beam5": 0.1613,
+    "s0_classic_seed3 beam5": 0.1629
+  }
+}

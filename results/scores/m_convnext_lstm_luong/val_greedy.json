@@ -1,0 +1,28 @@
+{
+ "experiment": "m_convnext_lstm_luong",
+ "seed": 1,
+ "stage": "M. ConvNeXt-B, LSTM, Luong attention",
+ "compare_to": "k2_recipe_30k",
+ "split": "val",
+ "search_name": "greedy",
+ "search": {
+  "beam": 1,
+  "length_penalty": 0.0,
+  "block_trigrams": false,
+  "complete_endings": false
+ },
+ "epoch": 15,
+ "split_hash": "063816e38374",
+ "images": 5000,
+ "scores": {
+  "BLEU-1": 0.7411,
+  "BLEU-2": 0.5742,
+  "BLEU-3": 0.4255,
+  "BLEU-4": 0.3104,
+  "METEOR": 0.2603,
+  "ROUGE-L": 0.5431,
+  "CIDEr": 1.0208
+ },
+ "scored_at": "2026-12-24T09:16:32+00:00",
+ "scorer": "pycocoevalcap"
+}

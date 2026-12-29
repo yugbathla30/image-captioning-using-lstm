@@ -1,0 +1,33 @@
+name: m_inception_lstm_bahdanau
+description: One cell of the model comparison. 30,000 images, same training recipe
+  for all
+stage: M. InceptionV3, LSTM, Bahdanau attention
+compare_to: k2_recipe_30k
+train_images: 30000
+captions_per_image: 5
+encoder: inceptionv3
+decoder: single
+cell: lstm
+attention: bahdanau
+embed_dim: 512
+units: 512
+attention_dim: 512
+feature_dim: 1024
+dropout: 0.5
+batch_images: 64
+epochs: 15
+patience: 5
+learning_rate: 0.0005
+schedule: warmup_cosine
+warmup_epochs: 1.0
+weight_decay: 0.01
+clip_norm: 1.0
+label_smoothing: 0.1
+attention_reg: 1.0
+ema: 0.999
+scheduled_sampling: 0.0
+scheduled_sampling_epochs: 10
+scst: false
+scst_samples: 5
+init_from: null
+seed: 1

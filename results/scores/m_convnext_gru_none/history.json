@@ -1,0 +1,122 @@
+[
+ {
+  "epoch": 1,
+  "loss": 5.990479330731254,
+  "val_cider": 0.00036551660675454063,
+  "train_seconds": 67.2,
+  "seconds": 78.7,
+  "hardware": "Tesla T4"
+ },
+ {
+  "epoch": 2,
+  "loss": 4.148419420943301,
+  "val_cider": 0.24981694331319768,
+  "train_seconds": 17.1,
+  "seconds": 19.2,
+  "hardware": "Tesla T4"
+ },
+ {
+  "epoch": 3,
+  "loss": 3.842276874770466,
+  "val_cider": 0.5304559112474349,
+  "train_seconds": 16.3,
+  "seconds": 18.7,
+  "hardware": "Tesla T4"
+ },
+ {
+  "epoch": 4,
+  "loss": 3.708522014128856,
+  "val_cider": 0.6813614852616869,
+  "train_seconds": 16.1,
+  "seconds": 19.6,
+  "hardware": "Tesla T4"
+ },
+ {
+  "epoch": 5,
+  "loss": 3.625526835775783,
+  "val_cider": 0.778310275467373,
+  "train_seconds": 16.5,
+  "seconds": 20.3,
+  "hardware": "Tesla T4"
+ },
+ {
+  "epoch": 6,
+  "loss": 3.5652537386641545,
+  "val_cider": 0.824649370374071,
+  "train_seconds": 16.7,
+  "seconds": 19.1,
+  "hardware": "Tesla T4"
+ },
+ {
+  "epoch": 7,
+  "loss": 3.5162020300188637,
+  "val_cider": 0.8623657723002592,
+  "train_seconds": 16.4,
+  "seconds": 18.9,
+  "hardware": "Tesla T4"
+ },
+ {
+  "epoch": 8,
+  "loss": 3.47726937644502,
+  "val_cider": 0.8861718713202154,
+  "train_seconds": 17.0,
+  "seconds": 19.4,
+  "hardware": "Tesla T4"
+ },
+ {
+  "epoch": 9,
+  "loss": 3.4458330024001946,
+  "val_cider": 0.8974936795902216,
+  "train_seconds": 16.6,
+  "seconds": 19.1,
+  "hardware": "Tesla T4"
+ },
+ {
+  "epoch": 10,
+  "loss": 3.4196245568430323,
+  "val_cider": 0.9090607384143379,
+  "train_seconds": 16.4,
+  "seconds": 19.1,
+  "hardware": "Tesla T4"
+ },
+ {
+  "epoch": 11,
+  "loss": 3.3977984893016324,
+  "val_cider": 0.9180764395175611,
+  "train_seconds": 16.7,
+  "seconds": 19.0,
+  "hardware": "Tesla T4"
+ },
+ {
+  "epoch": 12,
+  "loss": 3.3829949696858725,
+  "val_cider": 0.9212542241741849,
+  "train_seconds": 16.6,
+  "seconds": 19.3,
+  "hardware": "Tesla T4"
+ },
+ {
+  "epoch": 13,
+  "loss": 3.3721025091970067,
+  "val_cider": 0.9248302977663836,
+  "train_seconds": 16.6,
+  "seconds": 18.8,
+  "hardware": "Tesla T4"
+ },
+ {
+  "epoch": 14,
+  "loss": 3.3645417547633505,
+  "val_cider": 0.9276514298916494,
+  "train_seconds": 16.3,
+  "seconds": 19.0,
+  "hardware": "Tesla T4"
+ },
+ {
+  "epoch": 15,
+  "loss": 3.3611119262173643,
+  "val_cider": 0.9307732942256672,
+  "train_seconds": 16.6,
+  "seconds": 19.2,
+  "hardware": "Tesla T4"
+ }
+]

@@ -1,0 +1,28 @@
+{
+ "experiment": "f2_strong_full_scst",
+ "seed": 1,
+ "stage": "1.2 Improved model + SCST, all images",
+ "compare_to": "f1_strong_full",
+ "split": "test",
+ "search_name": "greedy",
+ "search": {
+  "beam": 1,
+  "length_penalty": 0.0,
+  "block_trigrams": false,
+  "complete_endings": false
+ },
+ "epoch": 20,
+ "split_hash": "063816e38374",
+ "images": 5000,
+ "scores": {
+  "BLEU-1": 0.8114,
+  "BLEU-2": 0.6585,
+  "BLEU-3": 0.5129,
+  "BLEU-4": 0.3919,
+  "METEOR": 0.2934,
+  "ROUGE-L": 0.593,
+  "CIDEr": 1.3304
+ },
+ "scored_at": "2026-12-24T08:46:19+00:00",
+ "scorer": "pycocoevalcap"
+}

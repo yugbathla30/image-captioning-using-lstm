@@ -1,0 +1,28 @@
+{
+ "experiment": "m_convnext_rnn_bahdanau",
+ "seed": 1,
+ "stage": "M. ConvNeXt-B, SimpleRNN, Bahdanau attention",
+ "compare_to": "k2_recipe_30k",
+ "split": "test",
+ "search_name": "greedy",
+ "search": {
+  "beam": 1,
+  "length_penalty": 0.0,
+  "block_trigrams": false,
+  "complete_endings": false
+ },
+ "epoch": 13,
+ "split_hash": "063816e38374",
+ "images": 5000,
+ "scores": {
+  "BLEU-1": 0.7442,
+  "BLEU-2": 0.5757,
+  "BLEU-3": 0.424,
+  "BLEU-4": 0.306,
+  "METEOR": 0.2548,
+  "ROUGE-L": 0.5402,
+  "CIDEr": 0.9973
+ },
+ "scored_at": "2026-12-24T08:53:23+00:00",
+ "scorer": "pycocoevalcap"
+}

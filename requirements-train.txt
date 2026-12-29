@@ -1,0 +1,15 @@
+# Training, scoring, exporting and the tests. Python 3.11 to 3.13.
+# On Linux with an NVIDIA GPU, also run: pip install "tensorflow[and-cuda]==2.22.1"
+
+-r requirements.txt
+tensorflow==2.22.1
+keras==3.16.0
+torch==2.16.0
+onnx==1.24.0
+onnxscript==0.7.2
+pyyaml==6.0.5
+matplotlib==3.11.2
+pycocoevalcap==1.2
+nbformat==5.11.1
+pytest==9.2.0
+httpx==0.29.0

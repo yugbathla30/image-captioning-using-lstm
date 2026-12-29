@@ -1,0 +1,5 @@
+notebooks/*.ipynb linguist-generated=true
+docs/** linguist-generated=true
+app/web/dist/** linguist-generated=true
+*.bat text eol=crlf
+*.command text eol=lf

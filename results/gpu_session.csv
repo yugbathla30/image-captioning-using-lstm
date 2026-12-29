@@ -1,0 +1,8 @@
+gpu,start,end,kind,what
+0,08:38:18,08:42:12,features,ConvNeXt-B features (half of the photos)
+1,08:38:18,08:42:12,features,ConvNeXt-B features (half of the photos)
+0,08:42:12,09:21:22,training,"k5: two-layer LSTM, scheduled sampling"
+1,08:42:12,08:49:55,features,EfficientNetV2-L features
+1,08:49:55,09:03:53,training,"EfficientNetV2-L, LSTM, Bahdanau"
+1,09:03:53,09:17:49,features,ConvNeXt-L features
+1,09:17:49,09:41:18,training,"ConvNeXt-L, LSTM, Bahdanau"

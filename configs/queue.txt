@@ -1,0 +1,38 @@
+# Experiments in order of importance, one per line. A free GPU takes the first one that can start.
+# "seed=2" repeats an experiment with other random numbers, to see how much a score varies by chance.
+
+# Main results: all 113,287 training images
+f1_strong_full
+f2_strong_full_scst
+
+# Ablation steps on 30,000 images: baseline, backbone, recipe, second layer. Then the baseline on all images.
+s0_classic
+k1_backbone_30k
+k2_recipe_30k
+k3_two_layer_30k
+s1_full_data
+
+# Models for the web app, one recipe for all. ConvNeXt-B with LSTM and Bahdanau attention is k2_recipe_30k.
+m_convnext_lstm_luong
+m_convnext_lstm_none
+m_convnext_gru_bahdanau
+m_convnext_gru_luong
+m_convnext_gru_none
+m_convnext_rnn_bahdanau
+m_convnext_rnn_luong
+m_convnext_rnn_none
+m_resnet_lstm_bahdanau
+m_resnet_lstm_luong
+m_resnet_lstm_none
+m_inception_lstm_bahdanau
+m_inception_lstm_luong
+m_inception_lstm_none
+
+# If time is left: scheduled sampling, repeats, larger backbones
+k5_scheduled_30k
+k2_recipe_30k seed=2
+k2_recipe_30k seed=3
+s0_classic seed=2
+s0_classic seed=3
+m_efficientnet_lstm_bahdanau
+m_convnext_large_lstm_bahdanau

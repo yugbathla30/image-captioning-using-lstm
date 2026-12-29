@@ -1,0 +1,6 @@
+extends: k2_recipe_30k
+stage: "0.3 30k: two-layer attention LSTM"
+description: One LSTM decides where to look, a second writes the word (still Bahdanau attention)
+decoder: two_layer
+units: 1024
+embed_dim: 1024

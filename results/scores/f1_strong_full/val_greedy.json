@@ -1,0 +1,28 @@
+{
+ "experiment": "f1_strong_full",
+ "seed": 1,
+ "stage": "1.1 Improved model, all images",
+ "compare_to": "s1_full_data",
+ "split": "val",
+ "search_name": "greedy",
+ "search": {
+  "beam": 1,
+  "length_penalty": 0.0,
+  "block_trigrams": false,
+  "complete_endings": false
+ },
+ "epoch": 15,
+ "split_hash": "063816e38374",
+ "images": 5000,
+ "scores": {
+  "BLEU-1": 0.7758,
+  "BLEU-2": 0.6179,
+  "BLEU-3": 0.4721,
+  "BLEU-4": 0.3554,
+  "METEOR": 0.2853,
+  "ROUGE-L": 0.575,
+  "CIDEr": 1.1862
+ },
+ "scored_at": "2026-12-24T09:42:31+00:00",
+ "scorer": "pycocoevalcap"
+}

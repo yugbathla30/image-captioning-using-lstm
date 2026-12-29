@@ -1,0 +1,28 @@
+{
+ "experiment": "m_convnext_gru_luong",
+ "seed": 1,
+ "stage": "M. ConvNeXt-B, GRU, Luong attention",
+ "compare_to": "k2_recipe_30k",
+ "split": "val",
+ "search_name": "beam5",
+ "search": {
+  "beam": 5,
+  "length_penalty": 0.0,
+  "block_trigrams": false,
+  "complete_endings": false
+ },
+ "epoch": 15,
+ "split_hash": "063816e38374",
+ "images": 5000,
+ "scores": {
+  "BLEU-1": 0.7575,
+  "BLEU-2": 0.5962,
+  "BLEU-3": 0.4547,
+  "BLEU-4": 0.3436,
+  "METEOR": 0.2652,
+  "ROUGE-L": 0.5555,
+  "CIDEr": 1.0792
+ },
+ "scored_at": "2026-12-24T09:16:43+00:00",
+ "scorer": "pycocoevalcap"
+}

@@ -1,0 +1,13 @@
+extends: k3_two_layer_30k
+stage: "0.4 30k: SCST fine-tuning"
+description: Reinforcement with a CIDEr-D reward, starting from the best cross-entropy run
+scst: true
+init_from: k3_two_layer_30k
+learning_rate: 0.00002
+schedule: constant
+epochs: 20
+patience: 5
+weight_decay: 0.0
+label_smoothing: 0.0
+attention_reg: 0.0
+ema: 0.0

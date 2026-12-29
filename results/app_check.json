@@ -1,0 +1,145 @@
+{
+ "same_pixels": {
+  "what": "Captions that are the same in the app and in training when both start from the pixels that TensorFlow read",
+  "photos": 100,
+  "same_captions": {
+   "f1_strong_full": {
+    "greedy": 99,
+    "beam": 100
+   },
+   "f2_strong_full_scst": {
+    "greedy": 100,
+    "beam": 100
+   },
+   "k1_backbone_30k": {
+    "greedy": 98,
+    "beam": 99
+   },
+   "k2_recipe_30k": {
+    "greedy": 99,
+    "beam": 98
+   },
+   "k3_two_layer_30k": {
+    "greedy": 99,
+    "beam": 100
+   },
+   "k5_scheduled_30k": {
+    "greedy": 100,
+    "beam": 99
+   },
+   "m_convnext_gru_bahdanau": {
+    "greedy": 100,
+    "beam": 98
+   },
+   "m_convnext_gru_luong": {
+    "greedy": 100,
+    "beam": 100
+   },
+   "m_convnext_gru_none": {
+    "greedy": 100,
+    "beam": 98
+   },
+   "m_convnext_lstm_luong": {
+    "greedy": 99,
+    "beam": 99
+   },
+   "m_convnext_lstm_none": {
+    "greedy": 100,
+    "beam": 100
+   },
+   "m_convnext_rnn_bahdanau": {
+    "greedy": 100,
+    "beam": 100
+   },
+   "m_convnext_rnn_luong": {
+    "greedy": 100,
+    "beam": 98
+   },
+   "m_convnext_rnn_none": {
+    "greedy": 100,
+    "beam": 100
+   },
+   "m_inception_lstm_bahdanau": {
+    "greedy": 100,
+    "beam": 99
+   },
+   "m_inception_lstm_luong": {
+    "greedy": 99,
+    "beam": 99
+   },
+   "m_inception_lstm_none": {
+    "greedy": 100,
+    "beam": 100
+   },
+   "m_resnet_lstm_bahdanau": {
+    "greedy": 98,
+    "beam": 100
+   },
+   "m_resnet_lstm_luong": {
+    "greedy": 98,
+    "beam": 99
+   },
+   "m_resnet_lstm_none": {
+    "greedy": 100,
+    "beam": 99
+   },
+   "s0_classic": {
+    "greedy": 100,
+    "beam": 100
+   },
+   "s1_full_data": {
+    "greedy": 98,
+    "beam": 99
+   }
+  }
+ },
+ "own_jpeg_reader": {
+  "what": "Validation photos captioned by the app as it is, and in training",
+  "f2_strong_full_scst": {
+   "search": "tuned",
+   "photos": 1000,
+   "same_captions": 872,
+   "app": {
+    "BLEU-1": 0.8164,
+    "BLEU-2": 0.6696,
+    "BLEU-3": 0.5258,
+    "BLEU-4": 0.4028,
+    "METEOR": 0.2995,
+    "ROUGE-L": 0.5996,
+    "CIDEr": 1.3806
+   },
+   "training": {
+    "BLEU-1": 0.8159,
+    "BLEU-2": 0.6696,
+    "BLEU-3": 0.5245,
+    "BLEU-4": 0.3998,
+    "METEOR": 0.2983,
+    "ROUGE-L": 0.5991,
+    "CIDEr": 1.3818
+   }
+  },
+  "s0_classic": {
+   "search": "beam5",
+   "photos": 1000,
+   "same_captions": 817,
+   "app": {
+    "BLEU-1": 0.6916,
+    "BLEU-2": 0.5276,
+    "BLEU-3": 0.3937,
+    "BLEU-4": 0.2912,
+    "METEOR": 0.2342,
+    "ROUGE-L": 0.5217,
+    "CIDEr": 0.8745
+   },
+   "training": {
+    "BLEU-1": 0.6924,
+    "BLEU-2": 0.5283,
+    "BLEU-3": 0.3935,
+    "BLEU-4": 0.2907,
+    "METEOR": 0.2331,
+    "ROUGE-L": 0.5181,
+    "CIDEr": 0.8678
+   }
+  }
+ }
+}

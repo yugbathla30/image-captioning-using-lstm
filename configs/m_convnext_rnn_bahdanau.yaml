@@ -1,0 +1,4 @@
+extends: k2_recipe_30k
+stage: "M. ConvNeXt-B, SimpleRNN, Bahdanau attention"
+description: One cell of the model comparison. 30,000 images, same training recipe for all
+cell: rnn

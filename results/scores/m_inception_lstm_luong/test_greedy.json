@@ -1,0 +1,28 @@
+{
+ "experiment": "m_inception_lstm_luong",
+ "seed": 1,
+ "stage": "M. InceptionV3, LSTM, Luong attention",
+ "compare_to": "k2_recipe_30k",
+ "split": "test",
+ "search_name": "greedy",
+ "search": {
+  "beam": 1,
+  "length_penalty": 0.0,
+  "block_trigrams": false,
+  "complete_endings": false
+ },
+ "epoch": 15,
+ "split_hash": "063816e38374",
+ "images": 5000,
+ "scores": {
+  "BLEU-1": 0.6802,
+  "BLEU-2": 0.5003,
+  "BLEU-3": 0.3546,
+  "BLEU-4": 0.2491,
+  "METEOR": 0.2271,
+  "ROUGE-L": 0.4988,
+  "CIDEr": 0.8022
+ },
+ "scored_at": "2026-12-24T14:58:31+00:00",
+ "scorer": "pycocoevalcap"
+}

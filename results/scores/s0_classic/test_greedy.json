@@ -1,0 +1,28 @@
+{
+ "experiment": "s0_classic",
+ "seed": 1,
+ "stage": "0. Classic baseline, 30k images",
+ "compare_to": null,
+ "split": "test",
+ "search_name": "greedy",
+ "search": {
+  "beam": 1,
+  "length_penalty": 0.0,
+  "block_trigrams": false,
+  "complete_endings": false
+ },
+ "epoch": 17,
+ "split_hash": "063816e38374",
+ "images": 5000,
+ "scores": {
+  "BLEU-1": 0.682,
+  "BLEU-2": 0.5056,
+  "BLEU-3": 0.3598,
+  "BLEU-4": 0.252,
+  "METEOR": 0.2241,
+  "ROUGE-L": 0.5005,
+  "CIDEr": 0.7787
+ },
+ "scored_at": "2026-12-24T08:57:22+00:00",
+ "scorer": "pycocoevalcap"
+}

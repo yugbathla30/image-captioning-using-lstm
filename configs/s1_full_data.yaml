@@ -1,0 +1,4 @@
+extends: s0_classic
+stage: "1. Full training split"
+description: The classic model on all 113,287 training images
+train_images: null

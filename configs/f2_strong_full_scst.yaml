@@ -1,0 +1,5 @@
+extends: k4_scst_30k
+stage: "1.2 Improved model + SCST, all images"
+description: Reinforcement with a CIDEr-D reward on all 113,287 images
+train_images: null
+init_from: f1_strong_full

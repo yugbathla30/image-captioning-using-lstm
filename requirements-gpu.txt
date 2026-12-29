@@ -1,0 +1,5 @@
+# Optional, for an NVIDIA GPU on Linux or Windows. It replaces the package onnxruntime:
+#   pip uninstall -y onnxruntime
+#   pip install -r requirements-gpu.txt
+# `python run.py --device gpu` does both.
+onnxruntime-gpu[cuda,cudnn]==1.32.0

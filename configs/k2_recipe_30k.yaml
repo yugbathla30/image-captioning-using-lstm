@@ -1,0 +1,10 @@
+extends: k1_backbone_30k
+stage: "0.2 30k: training recipe"
+description: AdamW, warmup and cosine decay, label smoothing, tighter clipping, weight averaging
+schedule: warmup_cosine
+epochs: 15
+patience: 5
+weight_decay: 0.01
+clip_norm: 1.0
+label_smoothing: 0.1
+ema: 0.999

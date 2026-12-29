@@ -1,0 +1,28 @@
+{
+ "experiment": "m_convnext_rnn_luong",
+ "seed": 1,
+ "stage": "M. ConvNeXt-B, SimpleRNN, Luong attention",
+ "compare_to": "k2_recipe_30k",
+ "split": "test",
+ "search_name": "greedy",
+ "search": {
+  "beam": 1,
+  "length_penalty": 0.0,
+  "block_trigrams": false,
+  "complete_endings": false
+ },
+ "epoch": 13,
+ "split_hash": "063816e38374",
+ "images": 5000,
+ "scores": {
+  "BLEU-1": 0.7381,
+  "BLEU-2": 0.57,
+  "BLEU-3": 0.4209,
+  "BLEU-4": 0.3061,
+  "METEOR": 0.2566,
+  "ROUGE-L": 0.5388,
+  "CIDEr": 1.0054
+ },
+ "scored_at": "2026-12-24T14:57:38+00:00",
+ "scorer": "pycocoevalcap"
+}

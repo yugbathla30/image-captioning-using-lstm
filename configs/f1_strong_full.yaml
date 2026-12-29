@@ -1,0 +1,5 @@
+extends: k3_two_layer_30k
+stage: "1.1 Improved model, all images"
+description: ConvNeXt-B, the training recipe and the two-layer decoder on all 113,287 images
+train_images: null
+compare_to: s1_full_data

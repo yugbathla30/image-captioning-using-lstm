@@ -1,0 +1,28 @@
+{
+ "experiment": "m_convnext_rnn_none",
+ "seed": 1,
+ "stage": "M. ConvNeXt-B, SimpleRNN, no attention",
+ "compare_to": "k2_recipe_30k",
+ "split": "test",
+ "search_name": "beam5",
+ "search": {
+  "beam": 5,
+  "length_penalty": 0.0,
+  "block_trigrams": false,
+  "complete_endings": false
+ },
+ "epoch": 14,
+ "split_hash": "063816e38374",
+ "images": 5000,
+ "scores": {
+  "BLEU-1": 0.7303,
+  "BLEU-2": 0.5669,
+  "BLEU-3": 0.4259,
+  "BLEU-4": 0.3157,
+  "METEOR": 0.2486,
+  "ROUGE-L": 0.5367,
+  "CIDEr": 0.9702
+ },
+ "scored_at": "2026-12-24T08:52:20+00:00",
+ "scorer": "pycocoevalcap"
+}

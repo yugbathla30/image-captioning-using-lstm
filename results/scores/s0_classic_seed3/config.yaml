@@ -1,0 +1,33 @@
+name: s0_classic
+description: ResNet50 7x7 grid, one LSTM-512 with Bahdanau attention, Adam at a constant
+  rate
+stage: 0. Classic baseline, 30k images
+compare_to: null
+train_images: 30000
+captions_per_image: 5
+encoder: resnet50
+decoder: single
+cell: lstm
+attention: bahdanau
+embed_dim: 512
+units: 512
+attention_dim: 512
+feature_dim: 1024
+dropout: 0.5
+batch_images: 64
+epochs: 20
+patience: 4
+learning_rate: 0.0005
+schedule: constant
+warmup_epochs: 1.0
+weight_decay: 0.0
+clip_norm: 5.0
+label_smoothing: 0.0
+attention_reg: 1.0
+ema: 0.0
+scheduled_sampling: 0.0
+scheduled_sampling_epochs: 10
+scst: false
+scst_samples: 5
+init_from: null
+seed: 3

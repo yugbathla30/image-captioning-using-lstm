@@ -1,0 +1,28 @@
+{
+ "experiment": "k2_recipe_30k",
+ "seed": 1,
+ "stage": "0.2 30k: training recipe",
+ "compare_to": "k1_backbone_30k",
+ "split": "test",
+ "search_name": "greedy",
+ "search": {
+  "beam": 1,
+  "length_penalty": 0.0,
+  "block_trigrams": false,
+  "complete_endings": false
+ },
+ "epoch": 15,
+ "split_hash": "063816e38374",
+ "images": 5000,
+ "scores": {
+  "BLEU-1": 0.7467,
+  "BLEU-2": 0.5795,
+  "BLEU-3": 0.4291,
+  "BLEU-4": 0.3106,
+  "METEOR": 0.2584,
+  "ROUGE-L": 0.5445,
+  "CIDEr": 1.0169
+ },
+ "scored_at": "2026-12-24T08:46:18+00:00",
+ "scorer": "pycocoevalcap"
+}

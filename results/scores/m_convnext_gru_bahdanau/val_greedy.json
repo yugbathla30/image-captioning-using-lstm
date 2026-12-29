@@ -1,0 +1,28 @@
+{
+ "experiment": "m_convnext_gru_bahdanau",
+ "seed": 1,
+ "stage": "M. ConvNeXt-B, GRU, Bahdanau attention",
+ "compare_to": "k2_recipe_30k",
+ "split": "val",
+ "search_name": "greedy",
+ "search": {
+  "beam": 1,
+  "length_penalty": 0.0,
+  "block_trigrams": false,
+  "complete_endings": false
+ },
+ "epoch": 14,
+ "split_hash": "063816e38374",
+ "images": 5000,
+ "scores": {
+  "BLEU-1": 0.7424,
+  "BLEU-2": 0.5764,
+  "BLEU-3": 0.4263,
+  "BLEU-4": 0.3086,
+  "METEOR": 0.2583,
+  "ROUGE-L": 0.5402,
+  "CIDEr": 1.0085
+ },
+ "scored_at": "2026-12-24T04:10:48+00:00",
+ "scorer": "pycocoevalcap"
+}

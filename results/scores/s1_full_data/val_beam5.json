@@ -1,0 +1,28 @@
+{
+ "experiment": "s1_full_data",
+ "seed": 1,
+ "stage": "1. Full training split",
+ "compare_to": "s0_classic",
+ "split": "val",
+ "search_name": "beam5",
+ "search": {
+  "beam": 5,
+  "length_penalty": 0.0,
+  "block_trigrams": false,
+  "complete_endings": false
+ },
+ "epoch": 16,
+ "split_hash": "063816e38374",
+ "images": 5000,
+ "scores": {
+  "BLEU-1": 0.7068,
+  "BLEU-2": 0.5387,
+  "BLEU-3": 0.4037,
+  "BLEU-4": 0.3043,
+  "METEOR": 0.2408,
+  "ROUGE-L": 0.522,
+  "CIDEr": 0.9008
+ },
+ "scored_at": "2026-12-24T09:56:31+00:00",
+ "scorer": "pycocoevalcap"
+}

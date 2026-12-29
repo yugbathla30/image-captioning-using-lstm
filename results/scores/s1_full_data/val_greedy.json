@@ -1,0 +1,28 @@
+{
+ "experiment": "s1_full_data",
+ "seed": 1,
+ "stage": "1. Full training split",
+ "compare_to": "s0_classic",
+ "split": "val",
+ "search_name": "greedy",
+ "search": {
+  "beam": 1,
+  "length_penalty": 0.0,
+  "block_trigrams": false,
+  "complete_endings": false
+ },
+ "epoch": 16,
+ "split_hash": "063816e38374",
+ "images": 5000,
+ "scores": {
+  "BLEU-1": 0.7022,
+  "BLEU-2": 0.5272,
+  "BLEU-3": 0.3806,
+  "BLEU-4": 0.2723,
+  "METEOR": 0.2354,
+  "ROUGE-L": 0.5132,
+  "CIDEr": 0.8587
+ },
+ "scored_at": "2026-12-24T09:56:55+00:00",
+ "scorer": "pycocoevalcap"
+}

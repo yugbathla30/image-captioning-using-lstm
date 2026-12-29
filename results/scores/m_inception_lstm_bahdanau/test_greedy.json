@@ -1,0 +1,28 @@
+{
+ "experiment": "m_inception_lstm_bahdanau",
+ "seed": 1,
+ "stage": "M. InceptionV3, LSTM, Bahdanau attention",
+ "compare_to": "k2_recipe_30k",
+ "split": "test",
+ "search_name": "greedy",
+ "search": {
+  "beam": 1,
+  "length_penalty": 0.0,
+  "block_trigrams": false,
+  "complete_endings": false
+ },
+ "epoch": 15,
+ "split_hash": "063816e38374",
+ "images": 5000,
+ "scores": {
+  "BLEU-1": 0.6857,
+  "BLEU-2": 0.5073,
+  "BLEU-3": 0.3599,
+  "BLEU-4": 0.2511,
+  "METEOR": 0.2233,
+  "ROUGE-L": 0.4978,
+  "CIDEr": 0.782
+ },
+ "scored_at": "2026-12-24T08:52:23+00:00",
+ "scorer": "pycocoevalcap"
+}

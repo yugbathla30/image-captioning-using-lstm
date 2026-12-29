@@ -1,0 +1,4 @@
+extends: s0_classic
+stage: "0.1 30k: ConvNeXt-B backbone"
+description: The classic decoder with a modern backbone, 144 regions instead of 49
+encoder: convnext_base

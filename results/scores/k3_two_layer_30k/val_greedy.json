@@ -1,0 +1,28 @@
+{
+ "experiment": "k3_two_layer_30k",
+ "seed": 1,
+ "stage": "0.3 30k: two-layer attention LSTM",
+ "compare_to": "k2_recipe_30k",
+ "split": "val",
+ "search_name": "greedy",
+ "search": {
+  "beam": 1,
+  "length_penalty": 0.0,
+  "block_trigrams": false,
+  "complete_endings": false
+ },
+ "epoch": 15,
+ "split_hash": "063816e38374",
+ "images": 5000,
+ "scores": {
+  "BLEU-1": 0.7528,
+  "BLEU-2": 0.5897,
+  "BLEU-3": 0.4407,
+  "BLEU-4": 0.3236,
+  "METEOR": 0.2652,
+  "ROUGE-L": 0.5518,
+  "CIDEr": 1.0535
+ },
+ "scored_at": "2026-12-24T09:46:18+00:00",
+ "scorer": "pycocoevalcap"
+}

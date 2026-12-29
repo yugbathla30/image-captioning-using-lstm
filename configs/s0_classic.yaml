@@ -1,0 +1,2 @@
+stage: "0. Classic baseline, 30k images"
+description: ResNet50 7x7 grid, one LSTM-512 with Bahdanau attention, Adam at a constant rate

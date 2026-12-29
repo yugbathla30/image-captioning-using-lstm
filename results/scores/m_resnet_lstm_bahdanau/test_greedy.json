@@ -1,0 +1,28 @@
+{
+ "experiment": "m_resnet_lstm_bahdanau",
+ "seed": 1,
+ "stage": "M. ResNet50, LSTM, Bahdanau attention",
+ "compare_to": "k2_recipe_30k",
+ "split": "test",
+ "search_name": "greedy",
+ "search": {
+  "beam": 1,
+  "length_penalty": 0.0,
+  "block_trigrams": false,
+  "complete_endings": false
+ },
+ "epoch": 15,
+ "split_hash": "063816e38374",
+ "images": 5000,
+ "scores": {
+  "BLEU-1": 0.685,
+  "BLEU-2": 0.5087,
+  "BLEU-3": 0.3614,
+  "BLEU-4": 0.2531,
+  "METEOR": 0.224,
+  "ROUGE-L": 0.5003,
+  "CIDEr": 0.7751
+ },
+ "scored_at": "2026-12-24T08:55:31+00:00",
+ "scorer": "pycocoevalcap"
+}
