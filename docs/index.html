@@ -3,16 +3,39 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Compare image captioning models</title>
-    <meta name="description" content="Caption a photo with different neural networks and see where each one looked for every word." />
+    <title>Image captioning demo: LSTM, GRU and attention compared</title>
+    <meta name="description" content="Pick a photo and see how 22 image captioning models describe it: CNN encoders with RNN, LSTM and GRU decoders, with and without attention." />
     <meta name="theme-color" content="#f6f6f5" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#161716" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <script type="module" crossorigin src="./assets/index-UFzUUjNC.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-D1nKtBRy.css">
+    <link rel="canonical" href="https://yugbathla30.github.io/image-captioning-using-lstm/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Image captioning demo: LSTM, GRU and attention compared" />
+    <meta property="og:description" content="Pick a photo and see how 22 image captioning models describe it, and where each one looked for every word." />
+    <meta property="og:url" content="https://yugbathla30.github.io/image-captioning-using-lstm/" />
+    <meta property="og:image" content="https://yugbathla30.github.io/image-captioning-using-lstm/images/social-preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Image captioning with LSTM and attention",
+     "description": "Image captioning models with CNN encoders and attention LSTM decoders in Keras 3, trained on MS COCO, with an app for your own photos.",
+     "codeRepository": "https://github.com/yugbathla30/image-captioning-using-lstm", "programmingLanguage": "Python",
+     "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "name": "Yug Bathla", "url": "https://github.com/yugbathla30"}}
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <section style="max-width: 84rem; margin: 0 auto; padding: 0 clamp(1rem, 3.2vw, 2.75rem) 4rem">
+      <div style="max-width: 44rem; display: grid; gap: 0.75rem">
+        <h2>Image captioning with LSTM and attention</h2>
+        <p>Image captioning means describing a photo in one sentence. Each of these models has a convolutional network that reads the photo and a recurrent network
+          (a simple RNN, a GRU or an LSTM) that writes the caption word by word. With attention, the model chooses for every word which part of the photo to look at.</p>
+        <p>All models were trained on MS COCO in Keras. The best one reaches a CIDEr score of 1.333 and a BLEU-4 score of 0.392.</p>
+        <p><a href="./how-it-works/">How image captioning with LSTM and attention works</a></p>
+        <p><a href="https://github.com/yugbathla30/image-captioning-using-lstm">Code, trained models and an app for your own photos on GitHub</a></p>
+      </div>
+    </section>
     <noscript>This page needs JavaScript to run the models.</noscript>
   </body>
 </html>

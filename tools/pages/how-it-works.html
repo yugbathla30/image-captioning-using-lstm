@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image captioning with LSTM and attention: how it works, with Keras code</title>
+    <meta name="description" content="How a CNN encoder and an LSTM decoder with attention write a caption for a photo: the idea, the equations, a Keras attention layer, and what each part added to the score on MS COCO." />
+    <link rel="canonical" href="https://yugbathla30.github.io/image-captioning-using-lstm/how-it-works/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Image captioning with LSTM and attention: how it works" />
+    <meta property="og:description" content="The idea, the equations, a Keras attention layer, and what each part added to the score on MS COCO." />
+    <meta property="og:url" content="https://yugbathla30.github.io/image-captioning-using-lstm/how-it-works/" />
+    <meta property="og:image" content="https://yugbathla30.github.io/image-captioning-using-lstm/images/social-preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f6f6f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161716" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "TechArticle", "headline": "Image captioning with LSTM and attention: how it works",
+     "datePublished": "2026-12-30", "author": {"@type": "Person", "name": "Yug Bathla", "url": "https://github.com/yugbathla30"},
+     "image": "https://yugbathla30.github.io/image-captioning-using-lstm/images/social-preview.png",
+     "mainEntityOfPage": "https://yugbathla30.github.io/image-captioning-using-lstm/how-it-works/"}
+    </script>
+    <style>
+      @font-face { font-family: Figtree; font-weight: 300 900; font-display: swap; src: url(../assets/FONT) format("woff2"); }
+      :root { color-scheme: light dark; --page: light-dark(#f6f6f5, #161716); --field: light-dark(#e8e8e5, #2a2b29); --ink: light-dark(#1a1b1a, #efefec); --soft: light-dark(#565954, #aeb1ab);
+        font: 400 1.0625rem/1.65 Figtree, system-ui, sans-serif; background: var(--page); color: var(--ink); -webkit-text-size-adjust: 100%; }
+      body { margin: 0 auto; max-width: 46rem; padding: 1.5rem clamp(1rem, 4vw, 2rem) 5rem; }
+      nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-bottom: 2.5rem; font-size: 1rem; }
+      nav a { padding: 0.5rem 0; }
+      h1 { font-size: clamp(1.875rem, 1.4rem + 2vw, 2.625rem); font-weight: 640; line-height: 1.15; margin: 0 0 1.25rem; text-wrap: balance; }
+      h2 { font-size: 1.5rem; font-weight: 640; line-height: 1.25; margin: 3rem 0 0.75rem; text-wrap: balance; }
+      p, ul, ol { margin: 0 0 1.1rem; } li { margin-bottom: 0.4rem; }
+      a { color: inherit; text-underline-offset: 0.18em; } a:hover { text-decoration-thickness: 2px; }
+      :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 0.25rem; }
+      img { display: block; width: 100%; height: auto; margin: 1.5rem 0; border-radius: 0.5rem; }
+      code { font: 0.9em/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      pre { background: var(--field); border-radius: 0.5rem; padding: 1rem 1.125rem; overflow-x: auto; margin: 0 0 1.25rem; }
+      .scroll { overflow-x: auto; margin: 0 0 1.25rem; } table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; line-height: 1.4; }
+      th, td { text-align: left; padding: 0.55rem 1rem 0.55rem 0; border-bottom: 1px solid var(--field); vertical-align: top; } th { font-weight: 600; color: var(--soft); }
+      td:not(:first-child), th:not(:first-child) { text-align: right; padding-right: 0; padding-left: 1rem; }
+      math { font-size: 1.15em; } .equation { overflow-x: auto; padding: 0.25rem 0; margin-bottom: 1.1rem; }
+    </style>
+  </head>
+  <body>
+    <nav><a href="../">Demo</a><a href="https://github.com/yugbathla30/image-captioning-using-lstm">Code on GitHub</a></nav>
+    <main>
+      <h1>Image captioning with LSTM and attention: how it works</h1>
+      <p>Image captioning means describing a photo in one sentence. The classic solution has two parts: a convolutional network (CNN) that reads the photo, and an LSTM that writes
+        the sentence one word at a time. Attention connects them. For every word, the LSTM chooses which part of the photo to look at.</p>
+      <p>I built and compared 24 such models on the MS COCO dataset. This page explains how they work and which parts really improved the captions.</p>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="../images/attention-dark.webp" />
+        <img src="../images/attention-light.webp" WHattention alt="A caption and four copies of its photo. In each copy, the regions that the image captioning model looked at for one word are marked: person, beach, with and frisbee" /></picture>
+
+      <h2>The CNN encoder reads the photo</h2>
+      <p>The encoder is an image classifier such as ResNet50, trained on ImageNet. Its last part, which averages everything and names the object, is removed. What remains is a grid
+        of regions, for example 7 × 7, with a list of numbers for each region. Keeping the grid matters: with a single summary of the whole photo, there would be nothing to choose from.</p>
+      <p>In this project the encoder is not trained further. Its numbers are computed once per photo and stored, which makes training the rest much faster.</p>
+
+      <h2>The LSTM decoder writes the caption</h2>
+      <p>At every step, the LSTM gets the previous word and the part of the photo that attention selected. It updates its memory and gives a probability to every word of its vocabulary.
+        The chosen word goes into the next step, until the model chooses "end of the sentence".</p>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="../images/model-dark.webp" />
+        <img loading="lazy" src="../images/model-light.webp" WHmodel alt="Diagram of the final image captioning model: ConvNeXt-B encoder, a grid of regions, an attention LSTM and a language LSTM" /></picture>
+      <p>The best model here has two LSTM layers. The first decides where to look, the second decides what to say. This design is called
+        <a href="https://arxiv.org/abs/1707.07998">Up-Down attention</a>.</p>
+
+      <h2>Attention decides where to look</h2>
+      <p>Attention compares the state of the LSTM, <math><mi>h</mi></math>, with every region of the photo, <math><msub><mi>v</mi><mi>i</mi></msub></math>. In Bahdanau (additive) attention, a small network gives each region a score:</p>
+      <div class="equation"><math display="block"><msub><mi>e</mi><mi>i</mi></msub><mo>=</mo><msup><mi>w</mi><mi>T</mi></msup><mi>tanh</mi><mo stretchy="false">(</mo><msub><mi>W</mi><mi>v</mi></msub><msub><mi>v</mi><mi>i</mi></msub><mo>+</mo><msub><mi>W</mi><mi>h</mi></msub><mi>h</mi><mo stretchy="false">)</mo></math></div>
+      <p>A softmax turns the scores into weights that add up to 1, and the decoder gets the weighted sum of the regions:</p>
+      <div class="equation"><math display="block"><mi>α</mi><mo>=</mo><mi>softmax</mi><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="1.5em" /><mi>c</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mi>i</mi></msub><msub><mi>v</mi><mi>i</mi></msub></math></div>
+      <p>The weights are also what the <a href="../">demo</a> shows as the bright part of the photo.</p>
+
+      <h2>Bahdanau attention as a Keras layer</h2>
+      <p>This short layer works in Keras 3 with TensorFlow, PyTorch or JAX:</p>
+<pre><code>CODE</code></pre>
+      <p>The full version, with Luong attention and the decoders around it, is in
+        <a href="https://github.com/yugbathla30/image-captioning-using-lstm/blob/main/captioning/decoder.py">decoder.py</a>.</p>
+
+      <h2>What improved the captions</h2>
+      <p>CIDEr measures how well a caption agrees with what five people wrote about the same photo. Here it is measured on 5,000 test photos, with beam search. Each row adds one change to the row above:</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Model</th><th>CIDEr</th></tr></thead>
+        <tbody>
+          <tr><td>ResNet50, one LSTM layer, Bahdanau attention, 30,000 photos</td><td>0.837</td></tr>
+          <tr><td>ConvNeXt-B instead of ResNet50</td><td>1.069</td></tr>
+          <tr><td>Improved training recipe</td><td>1.080</td></tr>
+          <tr><td>Two LSTM layers</td><td>1.132</td></tr>
+          <tr><td>All 113,287 training photos</td><td>1.218</td></tr>
+          <tr><td>Fine-tuning on CIDEr itself (SCST)</td><td>1.332</td></tr>
+        </tbody></table></div>
+      <p>The better image encoder helped most. The next largest gain came from <a href="https://arxiv.org/abs/1612.00563">self-critical sequence training (SCST)</a>: the model writes several captions
+        per photo and learns to prefer those that score better.</p>
+
+      <h2>Bahdanau, Luong or no attention?</h2>
+      <p>These models differ only in the decoder and its attention. All use ConvNeXt-B, one recurrent layer and 30,000 training photos. The numbers are CIDEr again:</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Decoder</th><th>No attention</th><th>Bahdanau</th><th>Luong</th></tr></thead>
+        <tbody>
+          <tr><td>Simple RNN</td><td>0.970</td><td>1.067</td><td>1.070</td></tr>
+          <tr><td>LSTM</td><td>0.979</td><td>1.080</td><td>1.095</td></tr>
+          <tr><td>GRU</td><td>1.002</td><td>1.096</td><td>1.084</td></tr>
+        </tbody></table></div>
+      <p>Attention added about 0.1 with every decoder. The kind of attention and the kind of recurrent network mattered much less, and differences of 0.01 to 0.02 may be chance.</p>
+      <p>One trap: Luong attention multiplies long vectors, so its scores get very large and the softmax picks a single region. Dividing the scores by the square root of the vector size fixed it. With ResNet50,
+        CIDEr rose from 0.587 to 0.862.</p>
+
+      <h2>Try it with your own photos</h2>
+      <p>The trained models run on a normal computer without a GPU:</p>
+<pre><code>git clone https://github.com/yugbathla30/image-captioning-using-lstm.git
+cd image-captioning-using-lstm
+python3 run.py</code></pre>
+      <p>The <a href="https://github.com/yugbathla30/image-captioning-using-lstm">repository</a> also has the training code, all measurements and a longer technical explanation.</p>
+
+      <h2>Papers</h2>
+      <ul>
+        <li><a href="https://arxiv.org/abs/1411.4555">Show and Tell</a> (2015): a CNN and an LSTM, without attention</li>
+        <li><a href="https://arxiv.org/abs/1502.03044">Show, Attend and Tell</a> (2015): attention for image captioning</li>
+        <li><a href="https://arxiv.org/abs/1612.00563">Self-critical Sequence Training</a> (2017): learning from the CIDEr score</li>
+        <li><a href="https://arxiv.org/abs/1707.07998">Bottom-Up and Top-Down Attention</a> (2018): the decoder with two LSTM layers</li>
+      </ul>
+      <p>By <a href="https://github.com/yugbathla30">Yug Bathla</a>. The beach photo is by <a href="https://www.flickr.com/photo.gne?id=6837122127">Helmuts Rudzītis</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</p>
+    </main>
+  </body>
+</html>

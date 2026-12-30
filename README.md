@@ -1,9 +1,11 @@
-# Image captioning with attention
+# Image captioning with LSTM and attention
 
 [![Quickstart](https://github.com/yugbathla30/image-captioning-using-lstm/actions/workflows/quickstart.yml/badge.svg)](https://github.com/yugbathla30/image-captioning-using-lstm/actions/workflows/quickstart.yml)
 
-Give it a photo, get a sentence. This project trains neural networks that describe photos one word at a time, and shows for
-every word which part of the photo the model looked at.
+Give it a photo, get a sentence. This project trains image captioning models in Keras 3 (TensorFlow or PyTorch) on MS COCO. A CNN encoder reads the photo,
+and an LSTM decoder with attention writes the caption one word at a time. For every word, the app shows which part of the photo the model looked at.
+
+**[Try the demo](https://yugbathla30.github.io/image-captioning-using-lstm/)** · **[Read how it works](https://yugbathla30.github.io/image-captioning-using-lstm/how-it-works/)**
 
 <p>
 <picture>

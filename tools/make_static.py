@@ -13,6 +13,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import build_pages
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -39,6 +41,8 @@ def main(models: Path, out: Path) -> None:
     (out / "answers.json").write_text(json.dumps({"setup": {**catalogue, "samples": samples, "max_upload_mb": 0}, "captions": captions},
                                                  separators=(",", ":")))
     shutil.copytree(SAMPLES, out / "samples", ignore=shutil.ignore_patterns("*.json"))
+    build_pages.main(out)
+    (out / ".nojekyll").touch()
     print(f"{out}: {sum(f.stat().st_size for f in out.rglob('*') if f.is_file()) / 1e6:.1f} MB")
 
 
